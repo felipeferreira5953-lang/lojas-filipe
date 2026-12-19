@@ -103,6 +103,12 @@
   }
   .condicoes p{padding:6px 0;color:#2c3e5d}
   .condicoes strong{color:var(--azul-escuro)}
+  details.afiliado summary{font-weight:800;cursor:pointer;color:var(--azul-escuro);font-size:18px;list-style:none}
+  details.afiliado summary::-webkit-details-marker{display:none}
+  details.afiliado summary::after{content:" ›";color:var(--azul)}
+  details.afiliado[open] summary::after{content:" ⌄"}
+  .sublinks{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+  .sublinks a{font-size:14px;font-weight:700;color:var(--azul);background:var(--azul-claro);border-radius:999px;padding:8px 14px;text-decoration:none}
   .faq{max-width:720px;margin:0 auto}
   .faq details{
     border:1px solid var(--borda);border-radius:12px;padding:16px 20px;margin-bottom:12px;background:#fff;
@@ -332,13 +338,15 @@
       <p><strong>Sem mensalidade de plataforma:</strong> o valor do plano é único. Manutenção só se você quiser.</p>
     </div>
     <div class="condicoes" style="margin-top:24px" id="afiliados">
-      <h3>Quer divulgar e ganhar 30%? Afilie-se</h3>
-      <p>Divulgue os modelos pré-prontos e ganhe <strong>30% de comissão</strong> em cada venda feita pelo seu link de afiliado na Hotmart.</p>
-      <p>
-        <a class="btn" href="https://affiliate.hotmart.com/affiliate-recruiting/view/0343S109069002" target="_blank" rel="noopener">Afilie-se — Básico R$ 197</a>
-        <a class="btn" href="https://affiliate.hotmart.com/affiliate-recruiting/view/0378S109069080" target="_blank" rel="noopener">Afilie-se — Intermediário R$ 297</a>
-        <a class="btn" href="https://affiliate.hotmart.com/affiliate-recruiting/view/0390S109069101" target="_blank" rel="noopener">Afilie-se — Completo R$ 497</a>
-      </p>
+      <details class="afiliado">
+        <summary>Quer divulgar e ganhar 30%? Afilie-se</summary>
+        <p>Divulgue os modelos pré-prontos e ganhe <strong>30% de comissão</strong> em cada venda feita pelo seu link de afiliado na Hotmart. Escolha o plano:</p>
+        <div class="sublinks">
+          <a href="https://affiliate.hotmart.com/affiliate-recruiting/view/0343S109069002" target="_blank" rel="noopener">Básico R$ 197</a>
+          <a href="https://affiliate.hotmart.com/affiliate-recruiting/view/0378S109069080" target="_blank" rel="noopener">Intermediário R$ 297</a>
+          <a href="https://affiliate.hotmart.com/affiliate-recruiting/view/0390S109069101" target="_blank" rel="noopener">Completo R$ 497</a>
+        </div>
+      </details>
     </div>
   </div>
 </section>
