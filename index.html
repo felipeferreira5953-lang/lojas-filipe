@@ -8,6 +8,9 @@
 <meta property="og:title" content="Sua Loja Online — Sua loja pronta pra vender">
 <meta property="og:description" content="Loja, cardápio digital ou site simples — com Pix, cartão e pedido no seu WhatsApp. Sem mensalidade de plataforma.">
 <meta property="og:type" content="website">
+<meta property="og:url" content="https://sua-loja-pronta.vercel.app/">
+<link rel="canonical" href="https://sua-loja-pronta.vercel.app/">
+<link rel="preconnect" href="https://www.googletagmanager.com">
 <link rel="manifest" href="/manifest.json">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
@@ -356,7 +359,7 @@
     <div class="exemplo">
       <h2>Veja funcionando antes de fechar</h2>
       <p>A <strong>Filipe Importados</strong> é a minha loja de verdade, montada do mesmo jeito que eu monto a sua: vitrine, carrinho, Pix, cartão e pedido no WhatsApp. Entra, navega e testa como cliente.</p>
-      <img src="/loja-no-celular.jpg" alt="Loja Filipe Importados aberta no celular" width="1080" height="1500" loading="lazy">
+      <img src="/loja-no-celular-660.jpg" srcset="/loja-no-celular-660.jpg 660w, /loja-no-celular.jpg 1080w" sizes="(max-width:400px) 90vw, 330px" alt="Loja Filipe Importados aberta no celular" width="660" height="917" loading="lazy" decoding="async">
       <a class="btn btn-azul" href="https://filipe-importados.vercel.app" target="_blank" rel="noopener">Abrir a Filipe Importados</a>
     </div>
   </div>
@@ -438,5 +441,23 @@
   </div>
 </footer>
 
+<script>
+// JavaScript leve, sem biblioteca: FAQ abre um item por vez e rolagem suave até os modelos.
+// Sem JavaScript a página continua funcionando igual (melhoria progressiva).
+(function () {
+  var itens = document.querySelectorAll('.faq details');
+  itens.forEach(function (d) {
+    d.addEventListener('toggle', function () {
+      if (d.open) itens.forEach(function (o) { if (o !== d) o.open = false; });
+    });
+  });
+  document.querySelectorAll('a[href^="#"]').forEach(function (a) {
+    a.addEventListener('click', function (e) {
+      var alvo = document.querySelector(a.getAttribute('href'));
+      if (alvo) { e.preventDefault(); alvo.scrollIntoView({ behavior: 'smooth' }); history.replaceState(null, '', a.getAttribute('href')); }
+    });
+  });
+})();
+</script>
 </body>
 </html>
